@@ -1,6 +1,5 @@
-// enquiry.js — enquiry form validation + WhatsApp link.
-// The form never sends anything itself: on submit it builds the
-// enquiry text and opens WhatsApp, ready for the visitor to send.
+// enquiry.js — validates the form, then opens the enquiry in WhatsApp.
+// Nothing is sent by the site itself.
 
 (function () {
   'use strict';
@@ -12,33 +11,21 @@
   var serviceSelect = document.getElementById('inService');
   var lastSummary = '';
 
-  // Pre-select the service when arriving from a service page
+  // Pre-select the service when arriving from a service page,
   // via contact.html?service=Indoor%20Water%20Fountain
-  try {
-    var wantedParam = new URLSearchParams(window.location.search).get('service');
-    if (wantedParam) {
-      var wanted = wantedParam.replace(/\s+/g, ' ').trim();
-      for (var j = 0; j < serviceSelect.options.length; j++) {
-        if (serviceSelect.options[j].text.replace(/\s+/g, ' ').trim() === wanted) {
-          serviceSelect.selectedIndex = j;
-          break;
-        }
+  function selectService(wanted) {
+    wanted = wanted.replace(/\s+/g, ' ').trim();
+    for (var i = 0; i < serviceSelect.options.length; i++) {
+      if (serviceSelect.options[i].text.replace(/\s+/g, ' ').trim() === wanted) {
+        serviceSelect.selectedIndex = i;
+        return;
       }
     }
+  }
+  try {
+    var wantedParam = new URLSearchParams(window.location.search).get('service');
+    if (wantedParam) selectService(wantedParam);
   } catch (e) { /* keep the default selection */ }
-
-  // Service links pre-select the enquiry form option.
-  document.querySelectorAll('[data-service]').forEach(function (link) {
-    link.addEventListener('click', function () {
-      var wanted = link.getAttribute('data-service').replace(/\s+/g, ' ').trim();
-      for (var i = 0; i < serviceSelect.options.length; i++) {
-        if (serviceSelect.options[i].text.replace(/\s+/g, ' ').trim() === wanted) {
-          serviceSelect.selectedIndex = i;
-          break;
-        }
-      }
-    });
-  });
 
   form.addEventListener('submit', function (event) {
     event.preventDefault();

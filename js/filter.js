@@ -1,13 +1,11 @@
-// filter.js — projects page filter. Plain JS, no framework.
-// Cards are visible by default: with JS off, or if this file fails,
-// all 9 projects simply show. Buttons are real <button> elements,
-// so keyboard and screen-reader users get the same control.
+// filter.js — filters the Design inspiration styles on projects.html.
+// Without JS, all 9 styles simply show.
 
 (function () {
   'use strict';
 
   var buttons = document.querySelectorAll('.filter-btn');
-  var cards = document.querySelectorAll('.proj-grid .proj');
+  var cards = document.querySelectorAll('#stylesGrid .proj');
   var count = document.getElementById('filterCount');
   var empty = document.getElementById('filterEmpty');
   if (!buttons.length || !cards.length) return;
@@ -30,8 +28,8 @@
     });
     if (count) {
       count.textContent = filter === 'all'
-        ? 'Showing all ' + cards.length + ' projects'
-        : 'Showing ' + shown + ' of ' + cards.length + ' projects — ' + labelFor(filter);
+        ? 'Showing all ' + cards.length + ' styles'
+        : 'Showing ' + shown + ' of ' + cards.length + ' styles — ' + labelFor(filter);
     }
     if (empty) empty.hidden = shown !== 0;
   }

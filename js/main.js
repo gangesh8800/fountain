@@ -1,5 +1,4 @@
-// main.js — nav toggle and scroll effects.
-// No inline handlers: everything is wired up here.
+// main.js — nav toggle, header, video sound, scroll reveals.
 
 (function () {
   'use strict';
@@ -30,20 +29,14 @@
     onScroll();
   }
 
-  // Smooth motion — transform and opacity only, so phones stay smooth.
-  // Content is visible by default: the .reveal styles in CSS only
-  // hide elements once this script adds the .js class to <html>.
-  // IntersectionObserver then reveals each block once, as it scrolls
-  // into view, with an 80ms stagger between siblings. The delay is
-  // set inline and cleared right after the reveal, so it never slows
-  // a later hover. If the observer is unavailable, or the visitor
-  // prefers reduced motion, everything simply stays fully visible.
+  // Reveal on scroll: each block fades up once, 80ms apart from its
+  // siblings. Without the observer, or for reduced motion, everything
+  // stays visible.
   document.documentElement.classList.add('js');
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Project videos — silent by default. The visitor taps a video's
-  // button to hear it; tapping again mutes it. Each video pauses when
-  // scrolled out of view, and never autoplays for reduced-motion visitors.
+  // Videos stay silent until the visitor unmutes one. They pause
+  // off-screen and never autoplay for reduced-motion visitors.
   var videoCards = document.querySelectorAll('.video-card');
   for (var i = 0; i < videoCards.length; i++) {
     (function (card) {
