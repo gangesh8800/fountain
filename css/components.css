@@ -192,6 +192,13 @@ a.svc p { color: var(--muted); }
 .visit a { font-weight: 600; text-decoration: none; }
 .visit a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
+/* Map — embedded workshop location */
+.visit-map { background: var(--pale-teal); }
+.map-frame { border-radius: 12px; overflow: hidden; background: var(--bg); border: 1px solid var(--line); box-shadow: 0 8px 24px -12px rgba(16, 34, 43, 0.25); }
+.map-frame iframe { display: block; width: 100%; height: 340px; border: 0; }
+.map-actions { margin-top: var(--gap-md); }
+@media (min-width: 768px) { .map-frame iframe { height: 440px; } }
+
 /* Enquiry form */
 form.enq { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--gap-md); }
 form.enq button[type="submit"] { width: 100%; }
