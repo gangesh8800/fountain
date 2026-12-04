@@ -33,7 +33,7 @@
 .nav-links a:not(.nav-call).active { background: var(--accent-soft); color: var(--accent); }
 .nav-links a:not(.nav-call):hover { background: var(--accent-soft); color: var(--accent); }
 
-/* Service cards — hover lift with an offset soft shadow, never a glow */
+/* Service cards — hover lift, soft shadow. */
 a.svc { display: block; text-decoration: none; color: inherit; }
 a.svc h3 { color: var(--ink); }
 a.svc p { color: var(--muted); }
@@ -67,7 +67,6 @@ a.svc p { color: var(--muted); }
   color: var(--accent); font-weight: 600; font-size: 0.95rem; text-decoration: none;
 }
 .svc-link:hover { text-decoration: underline; text-underline-offset: 4px; }
-.svc-wide { grid-column: 1 / -1; }
 .svc-wide figure img { height: 100%; aspect-ratio: 4 / 3; min-height: 260px; }
 .svc-wide .svc-body { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
 @media (max-width: 767px) {
@@ -234,7 +233,7 @@ form.enq > p { color: var(--muted); margin: 0 0 var(--gap-md); font-size: 0.96re
 @media (max-width: 767px) { form.enq { padding: var(--gap-md) var(--gap-sm); } }
 
 /* Footer */
-.site-footer h3, .site-footer h4 { color: #edf2f0; font-family: var(--font-heading); font-weight: 600; font-size: clamp(1.2rem, 3vw, 1.3rem); margin: 0 0 var(--gap-sm); }
+.site-footer h3 { color: #edf2f0; font-family: var(--font-heading); font-weight: 600; font-size: clamp(1.2rem, 3vw, 1.3rem); margin: 0 0 var(--gap-sm); }
 .site-footer p { margin: 0 0 var(--gap-sm); font-size: 0.96rem; }
 .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--gap-sm); }
 .site-footer a { color: var(--footer-text); text-decoration: none; }
@@ -257,12 +256,8 @@ form.enq > p { color: var(--muted); margin: 0 0 var(--gap-md); font-size: 0.96re
 }
 .contact-bar a:active { transform: scale(0.98); }
 
-/* Motion details — laptops with a real hover pointer only, and only
-   when the visitor has not asked for reduced motion.
-   - Card image zoom on hover (transform only, 0.5s).
-   - Cards carry both the scroll reveal and the hover lift: keep the
-     calm 0.6s fade for opacity, but keep the lift quick (0.35s).
-     Longhands, so the stagger delay set by the script is not reset. */
+/* Hover zoom on laptops with a pointer only. Longhand transitions
+   so the reveal stagger set by the script is not reset. */
 @media (hover: hover) and (min-width: 1100px) and (prefers-reduced-motion: no-preference) {
   .svc figure img, .proj img { transition-duration: 0.5s; }
   .svc:hover figure img, .proj:hover img { transform: scale(1.04); }
