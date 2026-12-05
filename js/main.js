@@ -10,11 +10,15 @@
     toggle.addEventListener('click', function () {
       var open = nav.classList.toggle('nav-open');
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      toggle.classList.toggle('is-open', open);
     });
     nav.addEventListener('click', function (event) {
       if (event.target.closest('a')) {
         nav.classList.remove('nav-open');
         toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Open menu');
+        toggle.classList.remove('is-open');
       }
     });
   }
