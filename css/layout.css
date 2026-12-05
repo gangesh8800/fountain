@@ -46,7 +46,7 @@ body.home .site-header.scrolled {
 body.home .site-header.scrolled .brand b { color: var(--ink); }
 body.home .site-header.scrolled .brand small { color: var(--accent); }
 body.home .site-header.scrolled .nav-links a:not(.nav-call) { color: var(--body); }
-body.home .site-header .nav-links.nav-open a:not(.nav-call) { color: var(--body); }
+body.home .site-header .nav-links.nav-open a:not(.nav-call) { color: var(--ink); }
 body.home .site-header.scrolled .nav-toggle { border-color: var(--line-strong); }
 body.home .site-header.scrolled .nav-toggle img { filter: none; }
 /* No Call button in the phone header — Call lives in the sticky bar */
@@ -77,13 +77,52 @@ body.home .site-header.scrolled .nav-toggle img { filter: none; }
   margin-left: auto; display: inline-flex; align-items: center; justify-content: center;
   width: 48px; height: 48px; background: transparent; border: 1px solid var(--line-strong);
   border-radius: 8px; cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
 }
+/* Toggle shows its open state: solid teal with a white icon. */
+.nav-toggle.is-open { background: var(--accent); border-color: var(--accent); }
+.nav-toggle.is-open img { filter: invert(1); }
 .nav-links.nav-open {
   display: flex; flex-direction: column; align-items: stretch;
   position: absolute; top: 100%; left: 0; right: 0;
-  background: var(--bg); border-bottom: 1px solid var(--line); padding: var(--gap-sm) var(--edge) var(--gap-md);
+  background: var(--bg); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  box-shadow: 0 24px 32px -24px rgba(16, 34, 43, 0.35);
+  padding: 4px var(--edge) var(--gap-md);
+  counter-reset: nav-item;
 }
-.nav-links.nav-open a:not(.nav-call) { display: inline-flex; }
+/* Phone menu links: large serif type, a small teal number, a hairline
+   border between items, and an arrow that slides on tap. */
+.site-header .nav-links.nav-open a:not(.nav-call) {
+  display: flex; align-items: baseline; gap: 14px;
+  font-family: var(--font-heading); font-size: 1.7rem; font-weight: 600; line-height: 1.2;
+  color: var(--ink); text-decoration: none; background: transparent;
+  padding: 15px 2px; border-bottom: 1px solid var(--line);
+}
+.site-header .nav-links.nav-open a:not(.nav-call)::before {
+  counter-increment: nav-item; content: counter(nav-item, decimal-leading-zero);
+  font-family: var(--font-body); font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.12em; color: var(--accent);
+}
+.site-header .nav-links.nav-open a:not(.nav-call)::after {
+  content: "→"; margin-left: auto; color: var(--accent);
+  font-family: var(--font-body); transition: transform 0.25s ease;
+}
+.site-header .nav-links.nav-open a:not(.nav-call):hover::after,
+.site-header .nav-links.nav-open a:not(.nav-call):focus-visible::after { transform: translateX(4px); }
+.site-header .nav-links.nav-open a:not(.nav-call).active { color: var(--accent); font-style: italic; background: transparent; }
+/* Menu links rise in one by one when the menu opens. */
+@media (prefers-reduced-motion: no-preference) {
+  .site-header .nav-links.nav-open a:not(.nav-call) {
+    opacity: 0; transform: translateY(8px);
+    animation: nav-link-in 0.45s ease-out forwards;
+  }
+  .site-header .nav-links.nav-open a:not(.nav-call):nth-child(1) { animation-delay: 0.03s; }
+  .site-header .nav-links.nav-open a:not(.nav-call):nth-child(2) { animation-delay: 0.09s; }
+  .site-header .nav-links.nav-open a:not(.nav-call):nth-child(3) { animation-delay: 0.15s; }
+  .site-header .nav-links.nav-open a:not(.nav-call):nth-child(4) { animation-delay: 0.21s; }
+  .site-header .nav-links.nav-open a:not(.nav-call):nth-child(5) { animation-delay: 0.27s; }
+}
+@keyframes nav-link-in { to { opacity: 1; transform: translateY(0); } }
 
 /* Hero — full-bleed photo, dark-teal overlay, content at the bottom. */
 .hero { position: relative; padding: 0; overflow: hidden; background: var(--deep-teal); min-height: min(100svh, 720px); }
