@@ -41,13 +41,23 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Videos stay silent until the visitor unmutes one. They pause
   // off-screen and never autoplay for reduced-motion visitors.
+  // The video file itself only loads when a visitor scrolls to it
+  // (or taps its sound button), so the page does not download
+  // all three videos up front.
   var videoCards = document.querySelectorAll('.video-card');
   for (var i = 0; i < videoCards.length; i++) {
     (function (card) {
       var video = card.querySelector('video');
       var soundBtn = card.querySelector('.sound-btn');
       if (!video || !soundBtn) { return; }
+      function loadVideo() {
+        if (video.getAttribute('data-src') && !video.getAttribute('src')) {
+          video.setAttribute('src', video.getAttribute('data-src'));
+          video.load();
+        }
+      }
       soundBtn.addEventListener('click', function () {
+        loadVideo();
         video.muted = !video.muted;
         var on = !video.muted;
         soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -60,7 +70,7 @@
       } else if ('IntersectionObserver' in window) {
         var videoObserver = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
-            if (entry.isIntersecting) { video.play(); }
+            if (entry.isIntersecting) { loadVideo(); video.play(); }
             else { video.pause(); }
           });
         }, { threshold: 0.2 });
