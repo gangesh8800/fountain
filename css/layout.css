@@ -49,6 +49,12 @@ body.home .site-header.scrolled .nav-links a:not(.nav-call) { color: var(--body)
 body.home .site-header .nav-links.nav-open a:not(.nav-call) { color: var(--ink); }
 body.home .site-header.scrolled .nav-toggle { border-color: var(--line-strong); }
 body.home .site-header.scrolled .nav-toggle img { filter: none; }
+/* Over the dark night hero the Call button is white with teal text so it
+   stands out; once the header turns solid on scroll it goes back to teal. */
+body.home .site-header .nav-links a.nav-call { background: #fff; color: var(--accent); }
+body.home .site-header .nav-links a.nav-call:hover { background: var(--accent-soft); }
+body.home .site-header.scrolled .nav-links a.nav-call { background: var(--accent); color: #fff; }
+body.home .site-header.scrolled .nav-links a.nav-call:hover { background: var(--accent-hover); }
 /* No Call button in the phone header — Call lives in the sticky bar */
 @media (max-width: 767px) {
   .nav-links a.nav-call { display: none !important; }
@@ -143,7 +149,11 @@ body.home .site-header.scrolled .nav-toggle img { filter: none; }
 @keyframes hero-rise { to { opacity: 1; transform: translateY(0); } }
 .hero-overlay {
   position: absolute; inset: 0;
-  background: linear-gradient(rgba(10, 35, 45, 0.55), rgba(10, 35, 45, 0.8));
+  /* Night hero: dark on the left and at the bottom so the white headline
+     reads, clear on the right so the fountain lights show. */
+  background:
+    linear-gradient(105deg, rgba(7, 26, 34, 0.85) 0%, rgba(7, 26, 34, 0.55) 40%, rgba(7, 26, 34, 0.15) 65%, rgba(7, 26, 34, 0.25) 100%),
+    linear-gradient(to top, rgba(7, 26, 34, 0.55) 0%, rgba(7, 26, 34, 0) 55%);
 }
 .hero-inner {
   position: relative; z-index: 2;
