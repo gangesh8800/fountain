@@ -55,8 +55,12 @@ body.home .site-header .nav-links a.nav-call { background: #fff; color: var(--ac
 body.home .site-header .nav-links a.nav-call:hover { background: var(--accent-soft); }
 body.home .site-header.scrolled .nav-links a.nav-call { background: var(--accent); color: #fff; }
 body.home .site-header.scrolled .nav-links a.nav-call:hover { background: var(--accent-hover); }
-/* No Call button in the phone header — Call lives in the sticky bar */
-@media (max-width: 767px) {
+/* The active page pill is pale, so over the dark hero its text stays teal
+   instead of turning white like the other menu links. */
+body.home .site-header:not(.scrolled) .nav-links a:not(.nav-call).active { color: var(--accent); }
+/* No Call button in the header below desktop width — Call lives in the
+   sticky bar, and the full menu only appears once it truly fits. */
+@media (max-width: 1099px) {
   .nav-links a.nav-call { display: none !important; }
 }
 .nav { display: flex; align-items: center; gap: var(--gap-sm); padding-block: var(--gap-sm); }
@@ -88,6 +92,9 @@ body.home .site-header.scrolled .nav-links a.nav-call:hover { background: var(--
 /* Toggle shows its open state: solid teal with a white icon. */
 .nav-toggle.is-open { background: var(--accent); border-color: var(--accent); }
 .nav-toggle.is-open img { filter: invert(1); }
+/* Home page, scrolled: the scrolled rule above is more specific, so without
+   this the icon would stay dark on the solid teal open button. */
+body.home .site-header.scrolled .nav-toggle.is-open img { filter: invert(1); }
 .nav-links.nav-open {
   display: flex; flex-direction: column; align-items: stretch;
   position: absolute; top: 100%; left: 0; right: 0;
@@ -287,12 +294,9 @@ body.home .site-header.scrolled .nav-links a.nav-call:hover { background: var(--
   .brand-logo { width: 58px; height: 58px; border-radius: 10px; }
   .brand b { font-size: 1.42rem; white-space: nowrap; }
   .brand small { letter-spacing: 0.44em; font-size: 0.75rem; }
-  .nav-links a:not(.nav-call) {
-    color: var(--body); text-decoration: none; font-size: 0.95rem; font-weight: 500;
-    padding: 10px 13px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 999px;
-  }
-  .nav-toggle { display: none; }
-  .nav-links a:not(.nav-call):hover { background: var(--accent-soft); color: var(--accent); }
+  /* Tablets keep the roomy phone-style header — brand, menu button and the
+     sticky Call bar. The full menu row only appears on desktops (below),
+     where the long business name and five links actually fit. */
   .hero-inner { padding-top: 150px; }
   /* Tablet: hero about 65vh */
   .hero, .hero-inner { min-height: 65vh; }
@@ -311,6 +315,13 @@ body.home .site-header.scrolled .nav-links a.nav-call:hover { background: var(--
 
 /* --- Desktops --- */
 @media (min-width: 1100px) {
+  /* Full menu row: five links plus the Call button, no menu button. */
+  .nav-links a:not(.nav-call) {
+    color: var(--body); text-decoration: none; font-size: 0.95rem; font-weight: 500;
+    padding: 10px 13px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 999px;
+  }
+  .nav-toggle { display: none; }
+  .nav-links a:not(.nav-call):hover { background: var(--accent-soft); color: var(--accent); }
   /* Laptop: hero about 90vh; stats as a small light strip below the hero */
   .hero, .hero-inner { min-height: 90vh; }
   .hero-stats-strip {
