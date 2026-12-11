@@ -313,6 +313,16 @@ body.home .site-header.scrolled .nav-toggle.is-open img { filter: invert(1); }
   .foot-grid { grid-template-columns: 1.4fr 1fr 1.2fr; gap: var(--gap-lg); }
 }
 
+/* Tablets: the closed menu container would split the header's free space
+   with the menu button and push it off the right edge, so hide it until
+   the menu opens. Wider tablets also get the two-column contact layout. */
+@media (min-width: 768px) and (max-width: 1099px) {
+  .nav-links:not(.nav-open) { display: none; }
+}
+@media (min-width: 900px) and (max-width: 1099px) {
+  .contact-grid { grid-template-columns: 1fr 1fr; gap: var(--gap-lg); }
+}
+
 /* --- Desktops --- */
 @media (min-width: 1100px) {
   /* Full menu row: five links plus the Call button, no menu button. */
