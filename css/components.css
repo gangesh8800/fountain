@@ -89,6 +89,50 @@ a.svc p { color: var(--muted); }
   letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-top: 3px;
 }
 
+/* Photo viewer — clicking a work photo opens it big on screen. */
+.proj, .detail-photo { cursor: zoom-in; }
+.photo-viewer {
+  position: fixed; inset: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(8, 26, 34, 0.94);
+  padding: var(--edge);
+}
+.photo-viewer[hidden] { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .photo-viewer { animation: photo-viewer-in 0.25s ease-out; }
+}
+@keyframes photo-viewer-in { from { opacity: 0; } to { opacity: 1; } }
+.photo-viewer-figure { margin: 0; text-align: center; max-width: 100%; }
+.photo-viewer-img {
+  max-width: min(1100px, 100%); max-height: 80vh; width: auto; height: auto;
+  border-radius: 8px; box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
+  object-fit: contain;
+}
+.photo-viewer-caption {
+  margin-top: var(--gap-sm); color: #fff;
+  font-family: var(--font-heading); font-size: 1.35rem; font-weight: 600; line-height: 1.3;
+}
+.photo-viewer-caption small {
+  display: block; font-family: var(--font-body); font-size: 0.78rem; font-weight: 500;
+  letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.65); margin-top: 4px;
+}
+.photo-viewer-count {
+  display: block; font-family: var(--font-body); font-size: 0.8rem; font-weight: 500;
+  color: rgba(255, 255, 255, 0.55); margin-top: 6px;
+}
+.photo-viewer-close, .photo-viewer-prev, .photo-viewer-next {
+  position: absolute; z-index: 2;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 48px; height: 48px; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12); color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25); cursor: pointer;
+  transition: background 0.2s ease;
+}
+.photo-viewer-close:hover, .photo-viewer-prev:hover, .photo-viewer-next:hover { background: rgba(255, 255, 255, 0.25); }
+.photo-viewer-close { top: 16px; right: 16px; }
+.photo-viewer-prev { left: 12px; top: 50%; transform: translateY(-50%); }
+.photo-viewer-next { right: 12px; top: 50%; transform: translateY(-50%); }
+
 /* Running-water video — silent until the visitor unmutes it */
 .video-feature { background: var(--deep-teal); color: #fff; }
 .video-feature .sec-head h2 { color: #fff; }
