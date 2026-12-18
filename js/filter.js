@@ -21,7 +21,14 @@
     cards.forEach(function (card) {
       var match = filter === 'all' || card.getAttribute('data-category') === filter;
       card.hidden = !match;
-      if (match) shown += 1;
+      if (match) {
+        shown += 1;
+        // A card shown by the filter must never stay hidden behind
+        // the scroll-reveal animation state.
+        card.classList.add('is-visible');
+        card.classList.add('reveal-done');
+        card.classList.remove('reveal-armed');
+      }
     });
     buttons.forEach(function (btn) {
       btn.setAttribute('aria-pressed', btn.getAttribute('data-filter') === filter ? 'true' : 'false');

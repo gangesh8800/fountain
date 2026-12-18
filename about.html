@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>About Us | Global Water Fountains Enterprises</title>
   <meta name="description" content="Founder-led fountain company from Shahdara, Delhi, with 15 years of experience. Our workshop is in Shahdara, Delhi. We build across India.">
-  <meta name="theme-color" content="#faf8f4">
+  <meta name="theme-color" content="#0b2545">
   <link rel="canonical" href="https://www.globalwaterfountains.com/about">
   <meta property="og:title" content="About Us | Global Water Fountains Enterprises">
   <meta property="og:description" content="Founder-led fountain company from Shahdara, Delhi, with 15 years of experience. Our workshop is in Shahdara, Delhi. We build across India.">
@@ -17,11 +17,16 @@
   <link rel="icon" href="assets/images/logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/components.css">
-  <script defer src="js/main.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css?v=20261218z5">
+  <link rel="stylesheet" href="css/layout.css?v=20261218z5">
+  <link rel="stylesheet" href="css/components.css?v=20261218z5">
+  <script defer src="js/main.js?v=20261218z5"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script defer src="js/scatter.js?v=20261218z5"></script>
+  <script defer src="js/tilt-ripple.js?v=20261218z5"></script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Global Water Fountains Enterprises", "telephone": "+91-97114-27227", "email": "globalwaterfountains@gmail.com", "address": {"@type": "PostalAddress", "streetAddress": "H. No. 106, Street No. 5, Hardevpuri", "addressLocality": "Shahdara, Delhi", "postalCode": "110093", "addressCountry": "IN"}, "geo": {"@type": "GeoCoordinates", "latitude": 28.6908618, "longitude": 77.2974813}, "areaServed": "India", "url": "https://www.globalwaterfountains.com/"}
 </script>
@@ -42,7 +47,8 @@
       <a href="projects">Projects</a>
       <a href="about" class="active" aria-current="page">About</a>
       <a href="contact">Contact</a>
-      <a class="nav-call" href="tel:+919711427227">Call 97114 27227</a>
+      <a class="nav-call" href="tel:+919711427227"><img src="assets/icons/call.svg" alt="" width="16" height="16">97114 27227</a>
+      <a class="nav-quote" href="contact">Get a Free Quote</a>
     </nav>
   </div>
 </header>
@@ -51,35 +57,35 @@
 
   <section class="page-hero" aria-label="About Us">
     <div class="wrap reveal">
-      <h1>Our <em>story</em></h1>
-      <p class="lede">A founder-led fountain company, built on 15 years in the trade — one team from design to aftercare.</p>
+      <h1 class="split-text">Our <em>story</em></h1>
+      <p class="lede split-text">We have been making fountains for 15 years. One team looks after your work, from design to service.</p>
     </div>
   </section>
   <section aria-label="Our story">
     <div class="wrap narrow reveal">
-      <p class="lede-big">Global Water Fountains Enterprises is led by its founder, with 15 years of experience in making water fountains. We design, install and repair fountains for homes, hotels and public spaces — with our own team from first sketch to handover.</p>
-      <p>Our workshop is in Shahdara, Delhi. We build across India. We design, deliver and install across India, and we travel for surveys on larger projects.</p>
-      <p>That is how we work: we listen first, suggest honestly what suits your space and your budget, and build it properly — with waterproofing and plumbing done right from the start, and equipment chosen for years of daily running.</p>
-      <p>After handover, we stay a phone call away. Servicing, repairs and annual maintenance, whenever you need us.</p>
+      <p class="lede-big split-text">Global Water Fountains Enterprises is run by its owner, who has 15 years of experience in making water fountains. We design, install and repair fountains for homes, hotels and public places. Our own team does the work from start to finish.</p>
+      <p class="split-text">Our workshop is in Shahdara, Delhi, and we work all over India. For big projects we travel to see the site before giving the quotation.</p>
+      <p class="split-text">This is how we work. You tell us your place and your budget. We suggest what suits both, and build it properly. Waterproofing and plumbing are done right from day one, so the fountain runs for years without trouble.</p>
+      <p class="split-text">After the work is done, we are one phone call away. Service, repair or yearly maintenance, whenever you need us.</p>
     </div>
   </section>
   <section aria-label="Why choose us">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2>Built properly, <em>looked after</em></h2>
+        <h2 class="split-text">Built properly, <em>looked after</em></h2>
       </div>
       <div class="why-grid">
-        <div class="why-item reveal">
+        <div class="why-item reveal reveal-card">
           <h3>Our own team</h3>
-          <p>The people who design your fountain are involved from first sketch to handover.</p>
+          <p>The same team designs your fountain, builds it and hands it over to you.</p>
         </div>
-        <div class="why-item reveal">
+        <div class="why-item reveal reveal-card">
           <h3>Built not to leak</h3>
-          <p>Proper waterproofing and plumbing from the start, with equipment chosen for years of daily running.</p>
+          <p>Waterproofing and plumbing done properly from day one. No leakage trouble later.</p>
         </div>
-        <div class="why-item reveal">
+        <div class="why-item reveal reveal-card">
           <h3>Aftercare, always</h3>
-          <p>We stay a phone call away after handover — servicing, repairs and annual maintenance whenever you need us.</p>
+          <p>One phone call after handover and we are there for service, repair or yearly maintenance.</p>
         </div>
       </div>
     </div>
@@ -87,32 +93,36 @@
   <section class="how" aria-label="How it works">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2>From first call <em>to first splash</em></h2>
+        <h2 class="split-text">From your first call <em>to the finished fountain</em></h2>
       </div>
       <div class="steps">
-        <div class="step reveal">
+        <div class="step reveal reveal-card">
+          <span class="step-num" aria-hidden="true">4</span>
+          <span class="step-num" aria-hidden="true">3</span>
+          <span class="step-num" aria-hidden="true">2</span>
+          <span class="step-num" aria-hidden="true">1</span>
           <h3>We talk &amp; visit</h3>
-          <p>Call or WhatsApp us about your space. For larger projects, we travel to survey the site in person.</p>
+          <p>Call or WhatsApp us on 97114 27227. For a big project, we come and see the site ourselves.</p>
         </div>
-        <div class="step reveal">
+        <div class="step reveal reveal-card">
           <h3>Design &amp; clear quote</h3>
-          <p>You get a design and an itemised quotation, so you can see exactly what you are paying for.</p>
+          <p>We send a design with a full price breakup. You can see what each item costs.</p>
         </div>
-        <div class="step reveal">
+        <div class="step reveal reveal-card">
           <h3>We build it</h3>
-          <p>Civil work, waterproofing, plumbing, equipment and programming — all handled by our own team.</p>
+          <p>Civil work, waterproofing, plumbing, pumps and lights. Everything is done by our own team.</p>
         </div>
-        <div class="step reveal">
-          <h3>Handover &amp; aftercare</h3>
-          <p>We start the fountain with you, show you how to run it, and stay in touch afterwards.</p>
+        <div class="step reveal reveal-card">
+          <h3>Handover &amp; service</h3>
+          <p>We start the fountain in front of you, teach you how to run it, and stay in touch for service.</p>
         </div>
       </div>
     </div>
   </section>
   <section class="where" aria-label="Where we work">
     <div class="wrap reveal">
-      <h2>Based in Shahdara, Delhi. <em>Building across India.</em></h2>
-      <p class="where-lede">Our workshop is in Shahdara, Delhi. We build across India. We design, deliver and install across India, and we travel for surveys on larger projects.</p>
+      <h2 class="split-text">Based in Shahdara, Delhi. <em>Building across India.</em></h2>
+      <p class="where-lede split-text">Our workshop is in Shahdara, Delhi, and we work all over India. For big projects we travel to see the site before giving the quotation.</p>
       <ul class="states">
         <li>Delhi NCR</li>
         <li>Uttar Pradesh</li>
@@ -127,13 +137,13 @@
         <li>Telangana</li>
         <li>West Bengal</li>
       </ul>
-      <p class="where-note">Mumbai · Bengaluru · Hyderabad · Chennai · Kolkata · Pune · Ahmedabad · Jaipur · Lucknow · Chandigarh · Indore — and all of India.</p>
+      <p class="where-note split-text">Mumbai · Bengaluru · Hyderabad · Chennai · Kolkata · Pune · Ahmedabad · Jaipur · Lucknow · Chandigarh · Indore — and all of India.</p>
     </div>
   </section>
   <section class="cta-band" aria-label="Get in touch">
     <div class="wrap reveal">
-      <h2>Ready to <em>talk fountains?</em></h2>
-      <p>Tell us about your space — we will listen first, then suggest honestly.</p>
+      <h2 class="split-text">Ready to <em>talk fountains?</em></h2>
+      <p class="split-text">Tell us about your place. We will tell you plainly what will suit it, and what it will cost.</p>
       <div class="hero-actions">
         <a class="btn btn-call" href="tel:+919711427227">Call 97114 27227</a>
         <a class="btn btn-wa" href="https://wa.me/919711427227?text=Hello%2C%20I%20want%20to%20enquire%20about%20a%20water%20fountain%20for%20my%20place." target="_blank" rel="noopener">WhatsApp Us</a>
@@ -151,10 +161,20 @@
           <img src="assets/images/logo.jpg" alt="Global Water Fountains Enterprises logo" width="1170" height="700" loading="lazy">
           <span><b>Global Water Fountains</b><small>Enterprises</small></span>
         </div>
-        <p class="foot-brand-text">Fountain design, installation and repair — from a small fountain for your home to musical shows, delivered across India.</p>
+        <p class="foot-brand-text">Fountain design, installation and repair &mdash; from a small fountain for your home to musical shows, delivered across India.</p>
       </div>
       <div>
-        <h3>Services</h3>
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="./">Home</a></li>
+          <li><a href="services">Services</a></li>
+          <li><a href="projects">Projects</a></li>
+          <li><a href="about">About Us</a></li>
+          <li><a href="contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Our Services</h3>
         <ul>
           <li><a href="services/indoor">Indoor Fountains</a></li>
           <li><a href="services/outdoor">Outdoor Fountains</a></li>
@@ -162,16 +182,16 @@
           <li><a href="services/home-decorative">Home Decorative Fountains</a></li>
           <li><a href="services/swimming-pool">Swimming Pool Fountains</a></li>
           <li><a href="services/custom">Custom Fountain Design</a></li>
-          <li><a href="services/maintenance-repair">Maintenance & Repair</a></li>
+          <li><a href="services/maintenance-repair">Maintenance &amp; Repair</a></li>
         </ul>
       </div>
-      <div>
-        <h3>Business details</h3>
+      <div class="foot-contact">
+        <h3>Business Details</h3>
         <p>Global Water Fountains Enterprises</p>
         <p><a href="tel:+919711427227">Call: +91 97114 27227</a></p>
         <p><a href="https://wa.me/919711427227?text=Hello%2C%20I%20want%20to%20enquire%20about%20a%20water%20fountain%20for%20my%20place." target="_blank" rel="noopener">WhatsApp: +91 97114 27227</a></p>
         <p><a href="mailto:globalwaterfountains@gmail.com">Email: globalwaterfountains@gmail.com</a></p>
-        <p>H. No. 106, Street No. 5, Hardevpuri,<br>Shahdara, Delhi — 110093</p>
+        <p>H. No. 106, Street No. 5, Hardevpuri,<br>Shahdara, Delhi &mdash; 110093</p>
         <p><a href="https://www.google.com/maps/search/?api=1&amp;query=28.6908618,77.2974813" target="_blank" rel="noopener">View on Google Maps &rarr;</a></p>
       </div>
     </div>

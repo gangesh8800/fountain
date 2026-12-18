@@ -1,43 +1,55 @@
 /* base.css — reset, CSS variables, typography.
-   Theme is changed in one place: :root below. */
+   Theme is changed in one place: :root below.
+   Colours: deep navy, aqua teal, ice blue, gold for calls to action. */
 
 :root {
-  /* Colours — warm off-white, charcoal text, one deep teal accent */
-  --bg: #faf8f4;
+  /* Colours */
+  --navy: #0b2545;
+  --navy-deep: #071a33;
+  --aqua: #13a8c7;
+  --aqua-dark: #0e7e96; /* darker aqua, readable as text on white */
+  --ice: #eaf6fa;
+  --gold: #f2a541;
+  --gold-hover: #e0952f;
+
+  --bg: #ffffff;
   --bg-white: #ffffff;
   --panel: #ffffff;
-  --panel-soft: #f3efe7;
-  --ink: #26282a;
-  --body: #3d4145;
-  --muted: #5d6468;
-  --line: #e3ded2;
-  --line-strong: #cfc8b8;
-  --accent: #14424e;
-  --accent-hover: #0e333d;
-  --accent-soft: #e7efea;
-  --pale-teal: #eef3f2;
-  --deep-teal: #14404f;
-  --wa: #146038;
-  --wa-deep: #0f4d2a;
+  --panel-soft: var(--ice);
+  --ink: var(--navy);
+  --body: #33475b;
+  --muted: #5b6b7a;
+  --line: #dce9f0;
+  --line-strong: #b9d2de;
+  --accent: var(--aqua-dark);
+  --accent-hover: #0a6378;
+  --accent-soft: var(--ice);
+  --pale-teal: var(--ice);
+  --deep-teal: var(--navy);
+  --wa: #128c4b;
+  --wa-deep: #0d6e3a;
   --err: #b3372a;
-  --footer-bg: #10222b;
-  --footer-text: #b9c6cb;
+  --footer-bg: var(--navy);
+  --footer-text: #c3d5e2;
 
   /* Fonts */
-  --font-heading: "Cormorant Garamond", Georgia, serif;
-  --font-body: "Inter", "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* Spacing — fluid system (single source of truth) */
-  --edge: clamp(16px, 5vw, 64px);
-  --section-space: clamp(56px, 10vw, 140px);
+  --edge: clamp(16px, 5vw, 40px);
+  --section-space: clamp(56px, 9vw, 110px);
   --gap-sm: clamp(8px, 1.5vw, 16px);
   --gap-md: clamp(16px, 2.5vw, 32px);
-  --gap-lg: clamp(24px, 4vw, 64px);
-  --radius: clamp(10px, 1.5vw, 20px);
-  /* Legacy aliases — kept so older rules still resolve to the fluid values */
+  --gap-lg: clamp(24px, 4vw, 56px);
+  --radius: 12px;
+  --btn-radius: 8px;
   --pad-side: var(--edge);
   --section-pad: var(--section-space);
   --max-width: 1200px;
+
+  /* One easing curve for almost every animation on the site */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 * { box-sizing: border-box; }
@@ -52,47 +64,148 @@ body {
   font-size: 16px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  padding-bottom: 76px;
+  /* Room for the sticky Call / WhatsApp bar on phones
+     (bar height plus the phone's safe-area inset) */
+  padding-bottom: calc(76px + env(safe-area-inset-bottom));
   overflow-x: hidden;
 }
 
 /* Images never overflow their container. Icons set their own size. */
 img { display: block; max-width: 100%; height: auto; }
 a { color: var(--accent); text-underline-offset: 3px; }
-::selection { background: var(--accent); color: #fff; }
+::selection { background: var(--aqua); color: #fff; }
 button, input, select, textarea { font: inherit; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--aqua); outline-offset: 3px; }
 
 h1, h2, h3 {
   font-family: var(--font-heading);
   font-weight: 600;
-  line-height: 1.15;
+  font-optical-sizing: auto;
+  line-height: 1.12;
   margin: 0;
   color: var(--ink);
+  letter-spacing: -0.018em;
 }
+/* Highlighted words inside headings get the serif italic treatment */
+h1 em, h2 em, h3 em { font-style: italic; font-weight: 500; color: var(--aqua-dark); }
 
 p { margin: 0 0 1em; }
 p:last-child { margin-bottom: 0; }
 
-/* Motion uses transform and opacity only. Content is visible by default;
-   .reveal hides elements only after js/main.js adds the .js class.
-   Reduced-motion visitors see everything as-is. */
-@media (prefers-reduced-motion: no-preference) {
-  html.js .reveal {
-    opacity: 0;
-    transform: translateY(16px);
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-    will-change: opacity, transform;
-  }
-  html.js .reveal.is-visible { opacity: 1; transform: none; will-change: auto; }
+/* Small label above a section heading */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin: 0 0 12px;
+  font-size: 0.78rem; font-weight: 600;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--aqua-dark);
+}
+.eyebrow::before {
+  content: ""; width: 34px; height: 2px; background: var(--gold); border-radius: 2px;
 }
 
+/* Screen-reader-only text */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Scroll reveal: fade up 30px over 700ms, once.
+   Content is visible by default. An element is only hidden after
+   js/main.js arms it (adds .reveal-armed) right before observing it,
+   so no-JS, a JS error, or a missing IntersectionObserver can never
+   leave content invisible. Never hidden for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .reveal.reveal-armed {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+    will-change: opacity, transform;
+  }
+  html.js .reveal.reveal-armed.is-visible { opacity: 1; transform: none; will-change: auto; }
+
+  /* Gallery photos wipe in from left to right */
+  html.js .proj.reveal.reveal-armed {
+    clip-path: inset(0 100% 0 0);
+    transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out),
+      clip-path 0.9s var(--ease-out), box-shadow 0.35s var(--ease-out);
+  }
+  html.js .proj.reveal.reveal-armed.is-visible { clip-path: inset(0 0 0 0); }
+
+  /* Final state, added by JS once the reveal has had time to finish.
+     Removes the clip entirely (no clip transition, so it snaps in)
+     even if the wipe animation itself glitched or never ran. */
+  html.js .reveal.reveal-done { opacity: 1; will-change: auto; }
+  html.js .proj.reveal.reveal-done {
+    clip-path: none;
+    transition: transform 0.4s var(--ease-out), box-shadow 0.35s var(--ease-out);
+  }
+}
+
+/* Reduced motion: no animation anywhere on the site.
+   The hero slider also stops auto-advancing (see js/main.js). */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  /* No motion at all: no zoom, no entrance, no reveal, no hover lift. */
-  .hero-media img, .hero-anim { animation: none !important; }
-  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
-  .svc:hover, .proj:hover { transform: none !important; }
-  .svc:hover figure img, .proj:hover img { transform: none !important; }
-  .btn:active, .contact-bar a:active { transform: none !important; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+}
+
+/* Word-by-word headline presentation: js/main.js wraps each word
+   of a section title in a span and adds .words-armed; words rise
+   in one after another when the title scrolls into view. Titles
+   are fully visible without JS or for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .words-armed .word {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(0.45em);
+    transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+    will-change: opacity, transform;
+  }
+  html.js .words-armed.words-in .word { opacity: 1; transform: none; }
+
+  /* Gentler reveal for paragraphs and detail text */
+  html.js .reveal-soft.reveal-armed {
+    transform: translateY(16px);
+    transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+  }
+
+  /* Paragraph words flow in one by one, a softer rise than
+     headlines. The stagger is scaled in js/main.js so even a
+     long paragraph finishes in about a second. */
+  html.js .flow-text.words-armed .word {
+    transform: translateY(0.35em);
+    transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+  }
+
+  /* Project photos arrange themselves top to bottom: each one
+     drops in from above while wiping in, in cascade order
+     (the stagger is worked out in js/main.js). */
+  html.js .proj.reveal.reveal-armed {
+    transform: translateY(-42px) scale(0.985);
+    transition: opacity 0.75s var(--ease-out), transform 0.75s var(--ease-out),
+      clip-path 0.9s var(--ease-out), box-shadow 0.35s var(--ease-out);
+  }
+  html.js .proj.reveal.reveal-armed.is-visible { transform: none; }
+}
+
+/* Scattered text assembly (js/scatter.js): words fly in from
+   random directions and settle into place. Nothing is hidden
+   here — js/scatter.js only hides words after GSAP has loaded,
+   so a failed CDN can never leave text invisible. The classes
+   are the switches: .split-text for headings, labels and
+   paragraphs, .reveal-card for cards, .reveal-img for photos. */
+@media (prefers-reduced-motion: no-preference) {
+  .split-text .scatter-word {
+    display: inline-block;
+    will-change: transform, opacity, filter;
+  }
+  .reveal-card,
+  .reveal-img {
+    will-change: transform, opacity;
+  }
 }

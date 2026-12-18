@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Water Fountain Design &amp; Installation in Delhi | Global Water Fountains</title>
   <meta name="description" content="Indoor, outdoor, musical and home fountains designed, built and maintained across India. 15 years of experience. Call +91 97114 27227.">
-  <meta name="theme-color" content="#faf8f4">
+  <meta name="theme-color" content="#0b2545">
   <link rel="canonical" href="https://www.globalwaterfountains.com/">
   <meta property="og:title" content="Water Fountain Design &amp; Installation in Delhi | Global Water Fountains">
   <meta property="og:description" content="Indoor, outdoor, musical and home fountains designed, built and maintained across India. 15 years of experience. Call +91 97114 27227.">
@@ -17,11 +17,17 @@
   <link rel="icon" href="assets/images/logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/components.css">
-  <script defer src="js/main.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css?v=20261218z5">
+  <link rel="stylesheet" href="css/layout.css?v=20261218z5">
+  <link rel="stylesheet" href="css/components.css?v=20261218z5">
+  <script defer src="js/main.js?v=20261218z5"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script defer src="js/scatter.js?v=20261218z5"></script>
+  <script defer src="js/tilt-ripple.js?v=20261218z5"></script>
+  <script defer src="js/faq.js?v=20261218z5"></script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Global Water Fountains Enterprises", "telephone": "+91-97114-27227", "email": "globalwaterfountains@gmail.com", "address": {"@type": "PostalAddress", "streetAddress": "H. No. 106, Street No. 5, Hardevpuri", "addressLocality": "Shahdara, Delhi", "postalCode": "110093", "addressCountry": "IN"}, "geo": {"@type": "GeoCoordinates", "latitude": 28.6908618, "longitude": 77.2974813}, "areaServed": "India", "url": "https://www.globalwaterfountains.com/"}
 </script>
@@ -42,125 +48,610 @@
       <a href="projects">Projects</a>
       <a href="about">About</a>
       <a href="contact">Contact</a>
-      <a class="nav-call" href="tel:+919711427227">Call 97114 27227</a>
+      <a class="nav-call" href="tel:+919711427227"><img src="assets/icons/call.svg" alt="" width="16" height="16">97114 27227</a>
+      <a class="nav-quote" href="contact">Get a Free Quote</a>
     </nav>
   </div>
 </header>
 
 <main>
 
-  <!-- Hero -->
-  <section class="hero" aria-label="Introduction">
-    <div class="hero-media">
-      <picture>
-        <source media="(max-width: 767px)" srcset="assets/images/hero-portrait.jpg">
-        <img src="assets/images/hero-1000.jpg" srcset="assets/images/hero-600.jpg 600w, assets/images/hero-1000.jpg 1000w, assets/images/hero-1600.jpg 1600w" sizes="(min-width: 1100px) 1600px, 100vw" alt="A musical fountain with coloured lights at night in a modern plaza" width="1600" height="900" fetchpriority="high">
-      </picture>
-      <div class="hero-overlay" aria-hidden="true"></div>
+  <!-- Hero slider: photos shift automatically, each with its own
+       headline, text and buttons animated in line by line. -->
+  <section class="hero hero-slider" aria-label="Introduction" aria-roledescription="carousel">
+    <div class="hero-slide is-active">
+      <div class="hero-media">
+        <picture>
+          <source media="(max-width: 767px)" srcset="assets/images/hero-portrait.jpg">
+          <img src="assets/images/hero-1000.jpg" srcset="assets/images/hero-600.jpg 600w, assets/images/hero-1000.jpg 1000w, assets/images/hero-1600.jpg 1600w" sizes="(min-width: 1100px) 1600px, 100vw" alt="A musical fountain with coloured lights at night in a modern plaza" width="1600" height="900" fetchpriority="high">
+        </picture>
+        <div class="hero-overlay" aria-hidden="true"></div>
+      </div>
+      <div class="wrap hero-inner">
+        <p class="hero-loc hero-anim hero-anim-1">Shahdara, Delhi &middot; All India</p>
+        <h1 class="hero-anim hero-anim-2">Fountains made properly, <em>built to last.</em></h1>
+        <p class="lede hero-anim hero-anim-3">We design, install and repair water fountains for homes, hotels and public places. The owner himself has 15 years of experience in this work.</p>
+        <div class="hero-actions hero-anim hero-anim-4">
+          <a class="btn btn-gold" href="contact">Book a Free Consultation</a>
+          <a class="btn btn-outline-light" href="projects">View Our Work</a>
+        </div>
+      </div>
     </div>
-    <div class="wrap hero-inner">
-      <p class="hero-loc hero-anim hero-anim-1">Shahdara, Delhi &middot; All India</p>
-      <h1 class="hero-anim hero-anim-2">Fountains, designed and <em>built to last.</em></h1>
-      <p class="lede hero-anim hero-anim-3">We design, install and repair water fountains for homes, hotels and public spaces &mdash; led by a founder with 15 years in the trade.</p>
-      <div class="hero-actions hero-anim hero-anim-4">
-        <a class="btn btn-light" href="contact">Get a Free Quote</a>
+
+    <div class="hero-slide">
+      <div class="hero-media">
+        <img class="hero-pos-low" src="assets/images/projects/real-indoor-jets-delhi.jpg" alt="Lit fountain jets in front of a dark marble wall, installed in New Delhi" width="899" height="1439" loading="lazy">
+        <div class="hero-overlay" aria-hidden="true"></div>
+      </div>
+      <div class="wrap hero-inner">
+        <p class="hero-loc hero-anim hero-anim-1">Indoor Fountains</p>
+        <p class="slide-title hero-anim hero-anim-2">Indoor fountains that <em>look grand.</em></p>
+        <p class="lede hero-anim hero-anim-3">Marble walls and lit jets for lobbies, living rooms and offices. Made to run every day without splashing.</p>
+        <div class="hero-actions hero-anim hero-anim-4">
+          <a class="btn btn-gold" href="contact?service=Indoor%20Water%20Fountain">Get a Free Quote</a>
+          <a class="btn btn-outline-light" href="services/indoor">Explore Indoor Fountains</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-slide">
+      <div class="hero-media">
+        <img src="assets/images/projects/real-wall-mist-gurugram.jpg" alt="Terrace water wall fountain with mist and planters, installed in Gurugram" width="1200" height="607" loading="lazy">
+        <div class="hero-overlay" aria-hidden="true"></div>
+      </div>
+      <div class="wrap hero-inner">
+        <p class="hero-loc hero-anim hero-anim-1">Outdoor Fountains</p>
+        <p class="slide-title hero-anim hero-anim-2">Terrace fountains with <em>mist and light.</em></p>
+        <p class="lede hero-anim hero-anim-3">Water walls for terraces, gardens and entrances. We measure your place first, then make the design to fit.</p>
+        <div class="hero-actions hero-anim hero-anim-4">
+          <a class="btn btn-gold" href="contact?service=Outdoor%20Water%20Fountain">Get a Free Quote</a>
+          <a class="btn btn-outline-light" href="services/outdoor">Explore Outdoor Fountains</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-slide">
+      <div class="hero-media">
+        <img src="assets/images/services/swimming-pool.jpg" alt="Swimming pool with a stone waterfall wall and jets" width="1344" height="756" loading="lazy">
+        <div class="hero-overlay" aria-hidden="true"></div>
+      </div>
+      <div class="wrap hero-inner">
+        <p class="hero-loc hero-anim hero-anim-1">Swimming Pool Fountains</p>
+        <p class="slide-title hero-anim hero-anim-2">Fountains inside <em>your swimming pool.</em></p>
+        <p class="lede hero-anim hero-anim-3">Jets and small waterfalls for hotel, resort and club pools, and for pools at home.</p>
+        <div class="hero-actions hero-anim hero-anim-4">
+          <a class="btn btn-gold" href="contact?service=Swimming%20Pool%20Fountain">Get a Free Quote</a>
+          <a class="btn btn-outline-light" href="services/swimming-pool">Explore Pool Fountains</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-slide">
+      <div class="hero-media">
+        <img class="hero-pos-low" src="assets/images/projects/real-black-water-wall.jpg" alt="Black stone water wall with five fountain jets" width="1021" height="1024" loading="lazy">
+        <div class="hero-overlay" aria-hidden="true"></div>
+      </div>
+      <div class="wrap hero-inner">
+        <p class="hero-loc hero-anim hero-anim-1">Custom Fountain Design</p>
+        <p class="slide-title hero-anim hero-anim-2">A design made only <em>for your place.</em></p>
+        <p class="lede hero-anim hero-anim-3">Tell us the size and your budget. We draw the fountain for your wall, garden or pool. No ready-made pieces.</p>
+        <div class="hero-actions hero-anim hero-anim-4">
+          <a class="btn btn-gold" href="contact?service=Custom%20Fountain%20Design">Get a Free Quote</a>
+          <a class="btn btn-outline-light" href="services/custom">Explore Custom Design</a>
+        </div>
+      </div>
+    </div>
+
+    <button class="hero-arrow hero-arrow-prev" type="button" aria-label="Previous slide">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="hero-arrow hero-arrow-next" type="button" aria-label="Next slide">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="hero-dots" aria-label="Choose slide"></div>
+  </section>
+
+  <!-- Scrolling name strip -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span class="marquee-word">GLOBAL WATER FOUNTAINS</span><span class="marquee-dot"></span>
+        <span class="marquee-word outline">GLOBAL WATER FOUNTAINS</span><span class="marquee-dot"></span>
+        <span class="marquee-word">GLOBAL WATER FOUNTAINS</span><span class="marquee-dot"></span>
+        <span class="marquee-word outline">GLOBAL WATER FOUNTAINS</span><span class="marquee-dot"></span>
+      </div>
+      <div class="marquee-group">
+        <span class="marquee-word">GLOBAL WATER FOUNTAINS</span><span class="marquee-dot"></span>
+        <span class="marquee-word outline">GLOBAL WATER FOUNTAINS</span><span class="marquee-dot"></span>
+        <span class="marquee-word">GLOBAL WATER FOUNTAINS</span><span class="marquee-dot"></span>
+        <span class="marquee-word outline">GLOBAL WATER FOUNTAINS</span><span class="marquee-dot"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Short intro with real project photos -->
+  <section class="ripple-zone" aria-label="About Global Water Fountains">
+    <div class="wrap intro-grid">
+      <div class="intro-copy reveal">
+        <p class="eyebrow split-text">Who we are</p>
+        <h2 class="split-text">One team does <em>the full work</em></h2>
+        <p class="split-text">Global Water Fountains Enterprises has been making water fountains for 15 years. Our workshop is in Shahdara, Delhi. We design, deliver and install all over India, and for big projects we travel to see the site first.</p>
+        <p class="split-text">Tell us your place and your budget. We will suggest what suits both. Waterproofing and plumbing are done properly from day one, so the fountain keeps running for years.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="contact">Get a Free Quote</a>
+          <a class="btn btn-outline" href="about">More About Us</a>
+        </div>
+      </div>
+      <div class="intro-photos reveal">
+        <figure class="intro-photo-main"><img class="reveal-img" src="assets/images/projects/real-waterfall-triple-delhi.jpg" alt="Three waterfalls on a stone wall, installed in New Delhi" width="715" height="1440" loading="lazy"></figure>
+        <figure><img class="reveal-img pos-top" src="assets/images/projects/real-tiered-fountain-poster.jpg" alt="Tiered stone fountain running outside a building" width="478" height="850" loading="lazy"></figure>
+        <figure><img class="reveal-img pos-top" src="assets/images/projects/real-outdoor-night-poster.jpg" alt="Outdoor fountain with colour-changing lights running at night" width="478" height="850" loading="lazy"></figure>
       </div>
     </div>
   </section>
-  <!-- Stats strip: laptops only, below the hero -->
-  <div class="hero-stats-strip" aria-label="At a glance">
-    <div class="wrap hero-stats">
-      <span><b>15 years</b>of experience</span>
-      <span><b>One team</b>design to aftercare</span>
-      <span><b>All India</b>delivery &amp; installation</span>
+
+
+  <!-- Craft section: offset photo composition, numbered
+       checklist and a full-width shifting photo band. -->
+  <section class="solutions ripple-zone" aria-label="How we build fountains">
+    <div class="wrap">
+      <div class="solutions-head">
+        <div class="solutions-heading">
+          <p class="eyebrow split-text">How we build</p>
+          <h2 class="solutions-title split-text"><span class="title-line title-navy">Built properly, from the start.</span><span class="title-line title-aqua">Made to run for years.</span></h2>
+        </div>
+        <div class="solutions-intro">
+          <p class="split-text">Our own team does the full work: design, civil work, waterproofing, plumbing, pumps, lights and programming. Nothing is left to outside contractors, so the fountain runs well season after season.</p>
+          <p><a class="btn btn-outline btn-pill" href="services">Our Services <span aria-hidden="true">&rarr;</span></a></p>
+        </div>
+      </div>
+
+      <div class="solutions-stage">
+        <div class="solutions-panel">
+          <h3 class="solutions-sub split-text">What you get <em>with every fountain</em></h3>
+          <ul class="solutions-checks">
+            <li class="reveal reveal-card"><span class="solutions-num" aria-hidden="true">01</span><span>Fountains made as per your place</span></li>
+            <li class="reveal reveal-card"><span class="solutions-num" aria-hidden="true">02</span><span>LED underwater lighting</span></li>
+            <li class="reveal reveal-card"><span class="solutions-num" aria-hidden="true">03</span><span>Experienced installation team</span></li>
+            <li class="reveal reveal-card"><span class="solutions-num" aria-hidden="true">04</span><span>Musical and dancing fountains</span></li>
+            <li class="reveal reveal-card"><span class="solutions-num" aria-hidden="true">05</span><span>Good quality pumps, lights and fittings</span></li>
+            <li class="reveal reveal-card"><span class="solutions-num" aria-hidden="true">06</span><span>Neat installation and finishing</span></li>
+          </ul>
+        </div>
+
+        <div class="solutions-visual reveal">
+          <figure class="solutions-photo-main">
+            <img class="reveal-img" src="assets/images/projects/real-black-water-wall.jpg" alt="Black stone water wall fountain installed by Global Water Fountains" width="1021" height="1024" loading="lazy">
+          </figure>
+          <figure class="solutions-photo-inset">
+            <img class="reveal-img" src="assets/images/projects/real-pool-waterfalls-poster.jpg" alt="Waterfalls running into a swimming pool" width="478" height="850" loading="lazy">
+          </figure>
+        </div>
+      </div>
+
+      <div class="photo-strip" aria-label="Photos of our installed fountains">
+        <div class="photo-strip-track">
+          <div class="photo-strip-group">
+            <figure><img src="assets/images/projects/real-wall-planters-gurugram.jpg" alt="Water wall with stone planters, installed in Gurugram" width="715" height="1440" loading="lazy"></figure>
+            <figure><img src="assets/images/projects/real-indoor-jets-delhi.jpg" alt="Indoor water wall with lit jets, installed in New Delhi" width="899" height="1439" loading="lazy"></figure>
+            <figure><img src="assets/images/projects/real-pool-ssb-delhi.jpg" alt="Fountain pool with coloured lights, installed in New Delhi" width="899" height="1439" loading="lazy"></figure>
+            <figure><img src="assets/images/projects/real-pool-waterfall.jpg" alt="Swimming pool with a waterfall installed by Global Water Fountains" width="720" height="450" loading="lazy"></figure>
+            <figure><img src="assets/images/projects/real-musical-arcs.jpg" alt="Musical fountain with water arcs at night" width="554" height="554" loading="lazy"></figure>
+            <figure><img src="assets/images/projects/real-stone-wall-punjabi-bagh.jpg" alt="Stone water wall with dome jets, installed in Punjabi Bagh" width="899" height="1439" loading="lazy"></figure>
+          </div>
+          <div class="photo-strip-group" aria-hidden="true">
+            <figure><img src="assets/images/projects/real-wall-planters-gurugram.jpg" alt="" width="715" height="1440" loading="lazy"></figure>
+            <figure><img src="assets/images/projects/real-indoor-jets-delhi.jpg" alt="" width="899" height="1439" loading="lazy"></figure>
+            <figure><img src="assets/images/projects/real-pool-ssb-delhi.jpg" alt="" width="899" height="1439" loading="lazy"></figure>
+            <figure><img src="assets/images/projects/real-pool-waterfall.jpg" alt="" width="720" height="450" loading="lazy"></figure>
+            <figure><img src="assets/images/projects/real-musical-arcs.jpg" alt="" width="554" height="554" loading="lazy"></figure>
+            <figure><img src="assets/images/projects/real-stone-wall-punjabi-bagh.jpg" alt="" width="899" height="1439" loading="lazy"></figure>
+          </div>
+        </div>
+      </div>
     </div>
-  </div>
-  <!-- Featured services -->
-  <section aria-label="Featured services">
+  </section>
+
+  <!-- Why choose us -->
+  <section class="section-pale ripple-zone" aria-label="Why choose us">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2>What we <em>build</em></h2>
-        <p>Four of our seven services, to start with. Tell us about your space and we will suggest, honestly, what suits it.</p>
+        <p class="eyebrow split-text">Why choose us</p>
+        <h2 class="split-text">Built properly, <em>looked after</em></h2>
+        <p class="split-text">Why customers give us the work, and call us again later.</p>
+      </div>
+      <div class="check-grid">
+        <div class="check-item reveal reveal-card">
+          <span class="check-tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div>
+            <h3>15 years of experience</h3>
+            <p>The owner himself looks after the work, with 15 years in this trade.</p>
+          </div>
+        </div>
+        <div class="check-item reveal reveal-card">
+          <span class="check-tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div>
+            <h3>Design, build and install</h3>
+            <p>One team handles civil work, waterproofing, plumbing, equipment and programming.</p>
+          </div>
+        </div>
+        <div class="check-item reveal reveal-card">
+          <span class="check-tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div>
+            <h3>Custom design for your space</h3>
+            <p>We do not sell ready-made pieces. The design is made for your place and your budget.</p>
+          </div>
+        </div>
+        <div class="check-item reveal reveal-card">
+          <span class="check-tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div>
+            <h3>Installation across India</h3>
+            <p>Our workshop is in Shahdara, Delhi. We deliver and install anywhere in India.</p>
+          </div>
+        </div>
+        <div class="check-item reveal reveal-card">
+          <span class="check-tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div>
+            <h3>Real installed work</h3>
+            <p>Every photo on this website is our own work, taken at the site after installation.</p>
+          </div>
+        </div>
+        <div class="check-item reveal reveal-card">
+          <span class="check-tick" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div>
+            <h3>Service after installation</h3>
+            <p>Servicing, repairs and annual maintenance after handover &mdash; we stay a phone call away.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats: numbers given by the client -->
+  <div class="stats-bar ripple-zone ripple-dark" aria-label="At a glance">
+    <div class="wrap stats-grid">
+      <div class="stat reveal">
+        <b><span data-count="15">15</span><span class="stat-plus">+</span></b>
+        <span>Years of experience</span>
+      </div>
+      <div class="stat reveal">
+        <b><span data-count="650">650</span><span class="stat-plus">+</span></b>
+        <span>Projects completed</span>
+      </div>
+      <div class="stat reveal">
+        <b><span data-count="500">500</span><span class="stat-plus">+</span></b>
+        <span>Happy customers</span>
+      </div>
+      <div class="stat reveal">
+        <b>All India</b>
+        <span>Delivery &amp; installation</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- All seven services, shown on a dark panel -->
+  <section class="services-showcase" aria-label="Our services">
+    <div class="showcase-panel">
+     <div class="showcase-inner">
+      <div class="showcase-head reveal">
+        <p class="showcase-eyebrow split-text">Why choose us</p>
+        <h2 class="split-text"><span class="showcase-line">Making fountains for 15 years</span> <em class="showcase-line">working pan-India, wherever you need us</em></h2>
+        <p class="split-text">Design, building, installation and service. Our own team does all of it — for homes, hotels, restaurants, gardens, swimming pools and outdoor places anywhere in India. Seven services, one team, one phone number: 97114 27227.</p>
       </div>
       <div class="svc-grid">
-        <a class="svc reveal" href="services/indoor">
-          <figure><img src="assets/images/services/indoor.jpg" alt="An illuminated indoor water wall in a hotel lobby" width="700" height="1249" loading="lazy"></figure>
+        <a class="svc reveal reveal-card" href="services/indoor">
+          <figure><img class="reveal-img" src="assets/images/services/indoor.jpg" alt="An illuminated indoor water wall in a hotel lobby" width="700" height="1249" loading="lazy"></figure>
           <div class="svc-body">
             <h3>Indoor Fountains</h3>
-            <p>Water walls and quiet features for lobbies, living rooms and offices.</p>
+            <p>Water walls for lobbies, living rooms and offices.</p>
+            <span class="svc-link">View this service <span aria-hidden="true">&rarr;</span></span>
           </div>
         </a>
-        <a class="svc reveal" href="services/outdoor">
-          <figure><img src="assets/images/stone-tiered.jpg" alt="A carved stone tiered fountain in a home courtyard" width="547" height="365" loading="lazy"></figure>
+        <a class="svc reveal reveal-card" href="services/outdoor">
+          <figure><img class="reveal-img" src="assets/images/stone-tiered.jpg" alt="A carved stone tiered fountain in a home courtyard" width="547" height="365" loading="lazy"></figure>
           <div class="svc-body">
             <h3>Outdoor Fountains</h3>
-            <p>Centrepieces for gardens, farmhouses and entrances.</p>
+            <p>Fountains for gardens, farmhouses and entrances.</p>
+            <span class="svc-link">View this service <span aria-hidden="true">&rarr;</span></span>
           </div>
         </a>
-        <a class="svc reveal" href="services/musical">
-          <figure><img src="assets/images/services/musical.jpg" alt="A musical dancing fountain with colourful illuminated jets at night" width="1000" height="648" loading="lazy"></figure>
+        <a class="svc reveal reveal-card" href="services/musical">
+          <figure><img class="reveal-img" src="assets/images/services/musical.jpg" alt="A musical dancing fountain with colourful illuminated jets at night" width="1000" height="648" loading="lazy"></figure>
           <div class="svc-body">
             <h3>Musical Fountains</h3>
             <p>Water that moves with music &mdash; a show people gather to watch.</p>
+            <span class="svc-link">View this service <span aria-hidden="true">&rarr;</span></span>
           </div>
         </a>
-        <a class="svc reveal" href="services/home-decorative">
-          <figure><img src="assets/images/services/home-decorative.jpg" alt="A small decorative tabletop fountain with cascading bowls on a wooden table at home" width="755" height="1024" loading="lazy"></figure>
+        <a class="svc reveal reveal-card" href="services/home-decorative">
+          <figure><img class="reveal-img" src="assets/images/services/home-decorative.jpg" alt="A small decorative tabletop fountain with cascading bowls on a wooden table at home" width="755" height="1024" loading="lazy"></figure>
           <div class="svc-body">
             <h3>Home Decorative Fountains</h3>
-            <p>Small, self-contained pieces for living rooms, balconies and pooja spaces.</p>
+            <p>Small fountains for living rooms, balconies and pooja rooms.</p>
+            <span class="svc-link">View this service <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+        <a class="svc reveal reveal-card" href="services/swimming-pool">
+          <figure><img class="reveal-img" src="assets/images/services/swimming-pool.jpg" alt="Swimming pool with a stone waterfall wall and jets" width="1344" height="756" loading="lazy"></figure>
+          <div class="svc-body">
+            <h3>Swimming Pool Fountains</h3>
+            <p>Jets and small waterfalls fitted inside your pool.</p>
+            <span class="svc-link">View this service <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+        <a class="svc reveal reveal-card" href="services/custom">
+          <figure><img class="reveal-img" src="assets/images/services/custom.jpg" alt="A custom stainless steel rain-curtain water feature outside a modern home" width="1000" height="666" loading="lazy"></figure>
+          <div class="svc-body">
+            <h3>Custom Fountain Design</h3>
+            <p>A fountain designed only for your site &mdash; if you can picture it, we will engineer it.</p>
+            <span class="svc-link">View this service <span aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+        <a class="svc svc-wide reveal reveal-card" href="services/maintenance-repair">
+          <figure><img class="reveal-img" src="assets/images/services/maintenance-repair.jpg" alt="Two workers repairing fountain pipes during a maintenance visit" width="1100" height="756" loading="lazy"></figure>
+          <div class="svc-body">
+            <h3>Maintenance &amp; Repair</h3>
+            <p>Pumps, nozzles, lights, leaks and waterproofing &mdash; repaired on fountains of any make, not just our own. Annual maintenance contracts available.</p>
+            <span class="svc-link">View this service <span aria-hidden="true">&rarr;</span></span>
           </div>
         </a>
       </div>
-      <p class="more-link reveal"><a class="btn btn-outline" href="services">See all seven services</a></p>
+     </div>
     </div>
   </section>
 
   <!-- Our Work: real installed fountains -->
-  <section class="projects" aria-label="Our work">
+  <section class="projects section-pale ripple-zone" aria-label="Our work">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2>Our <em>work</em></h2>
-        <p>Fountains we have installed, photographed on site.</p>
+        <p class="eyebrow split-text">Our work</p>
+        <h2 class="split-text">Fountains we have <em>installed</em></h2>
+        <p class="split-text">Photos of our own completed work. Tap any photo to see it big.</p>
       </div>
       <div class="proj-track">
         <figure class="proj reveal"><img src="assets/images/projects/real-wall-mist-gurugram.jpg" alt="Water wall with mist and planters, installed in Gurugram" width="1200" height="607" loading="lazy"><figcaption>Water wall with mist and planters<small>Gurugram</small></figcaption></figure>
         <figure class="proj reveal"><img src="assets/images/projects/real-waterfall-triple-delhi.jpg" alt="Three waterfalls on a stone wall, installed in New Delhi" width="715" height="1440" loading="lazy"><figcaption>Three waterfalls on a stone wall<small>New Delhi</small></figcaption></figure>
         <figure class="proj reveal"><img src="assets/images/projects/real-stone-wall-punjabi-bagh.jpg" alt="Stone water wall with dome jets, installed in Punjabi Bagh" width="899" height="1439" loading="lazy"><figcaption>Stone water wall with dome jets<small>Punjabi Bagh</small></figcaption></figure>
+        <figure class="proj reveal"><img src="assets/images/projects/real-musical-night.jpg" alt="Musical fountain with coloured lights running at night" width="743" height="531" loading="lazy"><figcaption>Musical fountain at night</figcaption></figure>
+        <figure class="proj reveal"><img src="assets/images/projects/real-golden-pool.jpg" alt="Golden-lit pool fountain installed by Global Water Fountains" width="1080" height="810" loading="lazy"><figcaption>Pool fountain, evening lights</figcaption></figure>
+        <figure class="proj reveal"><img src="assets/images/projects/real-black-water-wall.jpg" alt="Black stone water wall fountain" width="1021" height="1024" loading="lazy"><figcaption>Black stone water wall</figcaption></figure>
       </div>
-      <p class="proj-hint">Swipe to see more &rarr;</p>
-      <p class="more-link reveal"><a class="btn btn-outline" href="projects">See more on our projects page</a></p>
+      <p class="proj-hint split-text">Swipe to see more &rarr;</p>
+      <p class="more-link reveal"><a class="btn btn-outline" href="projects">See More Projects &amp; Videos</a></p>
     </div>
   </section>
-  <section class="section-pale" aria-label="Why choose us">
+
+  <!-- How we work -->
+  <section class="how ripple-zone" aria-label="How we work">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2>Built properly, <em>looked after</em></h2>
+        <p class="eyebrow split-text">How we work</p>
+        <h2 class="split-text">How the work goes, <em>step by step</em></h2>
       </div>
-      <div class="why-grid">
-        <div class="why-item reveal">
-          <h3>Our own team</h3>
-          <p>The people who design your fountain are involved from first sketch to handover.</p>
+      <div class="steps">
+        <div class="step reveal reveal-card">
+          <span class="step-num" aria-hidden="true">1</span>
+          <h3>Consultation &amp; site visit</h3>
+          <p>Call or WhatsApp us on 97114 27227 and tell us about your place. For a big project, we come and see the site ourselves.</p>
         </div>
-        <div class="why-item reveal">
-          <h3>Built not to leak</h3>
-          <p>Proper waterproofing and plumbing from the start, with equipment chosen for years of daily running.</p>
+        <div class="step reveal reveal-card">
+          <span class="step-num" aria-hidden="true">2</span>
+          <h3>Design &amp; clear quote</h3>
+          <p>We send a design with a full price breakup, so you know what each item costs. No hidden charges later.</p>
         </div>
-        <div class="why-item reveal">
-          <h3>Aftercare, always</h3>
-          <p>We stay a phone call away after handover — servicing, repairs and annual maintenance whenever you need us.</p>
+        <div class="step reveal reveal-card">
+          <span class="step-num" aria-hidden="true">3</span>
+          <h3>We build it</h3>
+          <p>Civil work, waterproofing, plumbing, equipment and programming &mdash; all handled by our own team.</p>
+        </div>
+        <div class="step reveal reveal-card">
+          <span class="step-num" aria-hidden="true">4</span>
+          <h3>Install &amp; support</h3>
+          <p>We start the fountain in front of you and teach you how to run it. After that, call us any time for service.</p>
         </div>
       </div>
     </div>
   </section>
+
+
+  <!-- Customer reviews: one large card over a project photo,
+       sliding on its own between customers. -->
+  <section class="reviews" aria-label="Customer reviews">
+    <div class="wrap">
+      <div class="sec-head reviews-head reveal">
+        <p class="eyebrow">What our customers</p>
+        <h2><em>Say</em> About Us</h2>
+      </div>
+      <div class="reviews-stage">
+        <figure class="reviews-photo reveal">
+          <img src="assets/images/projects/real-indoor-jets-delhi.jpg" alt="Indoor marble water wall with lit jets, installed in New Delhi" width="899" height="1439" loading="lazy">
+        </figure>
+        <div class="reviews-carousel reveal" aria-roledescription="carousel" aria-label="Customer reviews">
+          <div class="reviews-viewport">
+            <div class="reviews-track">
+              <article class="review-card">
+                <p class="review-stars" role="img" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                <h3>Our terrace feels like a resort now</h3>
+                <blockquote>The water wall with mist and planters is the first thing guests ask about. The team finished neatly, taught us the daily running, and months later it still looks and sounds as fresh as day one.</blockquote>
+                <div class="review-foot">
+                  <span class="review-avatar" aria-hidden="true">A</span>
+                  <p class="review-who">Advait<small>Homeowner &mdash; Gurugram</small></p>
+                  <span class="review-quote" aria-hidden="true">&ldquo;</span>
+                </div>
+              </article>
+              <article class="review-card">
+                <p class="review-stars" role="img" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                <h3>Design was made for our drawing room</h3>
+                <blockquote>I sent photos and measurements on WhatsApp. They made two design options, we picked one, and the fountain fitted exactly in the corner we had. No extra cutting or mess in the room.</blockquote>
+                <div class="review-foot">
+                  <span class="review-avatar alt" aria-hidden="true">A</span>
+                  <p class="review-who">Ankit<small>Homeowner &mdash; Lucknow</small></p>
+                  <span class="review-quote" aria-hidden="true">&ldquo;</span>
+                </div>
+              </article>
+              <article class="review-card">
+                <p class="review-stars" role="img" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                <h3>The musical fountain steals every evening</h3>
+                <blockquote>Water, light and music move together beautifully. Guests stop near the hotel lawn every evening to watch the show. The programming was explained patiently to our staff, and the finishing is clean from every angle.</blockquote>
+                <div class="review-foot">
+                  <span class="review-avatar" aria-hidden="true">R</span>
+                  <p class="review-who">Raghav<small>Hotel Manager &mdash; New Delhi</small></p>
+                  <span class="review-quote" aria-hidden="true">&ldquo;</span>
+                </div>
+              </article>
+              <article class="review-card">
+                <p class="review-stars" role="img" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                <h3>Beautiful finishing, zero stress</h3>
+                <blockquote>They designed a stone water wall exactly for our courtyard. Clear itemised quotation, no surprises during the work, and the dome jets run every evening without any fuss.</blockquote>
+                <div class="review-foot">
+                  <span class="review-avatar alt" aria-hidden="true">C</span>
+                  <p class="review-who">Charvi<small>Homeowner &mdash; Punjabi Bagh</small></p>
+                  <span class="review-quote" aria-hidden="true">&ldquo;</span>
+                </div>
+              </article>
+              <article class="review-card">
+                <p class="review-stars" role="img" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                <h3>Guests wait for the evening show</h3>
+                <blockquote>The musical fountain runs for fifteen minutes every evening near our banquet lawn, and wedding guests gather around it. When one nozzle got blocked, their team guided our electrician on a video call and it was fixed the same day.</blockquote>
+                <div class="review-foot">
+                  <span class="review-avatar" aria-hidden="true">S</span>
+                  <p class="review-who">Shivansh<small>Hotel Manager &mdash; Jaipur</small></p>
+                  <span class="review-quote" aria-hidden="true">&ldquo;</span>
+                </div>
+              </article>
+              <article class="review-card">
+                <p class="review-stars" role="img" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                <h3>Quick service, honest advice</h3>
+                <blockquote>The old wall fountain at our office entrance had weak flow and dull lighting. They serviced the pump, cleaned the nozzles and set everything right in one visit &mdash; and told us honestly what did not need replacing.</blockquote>
+                <div class="review-foot">
+                  <span class="review-avatar alt" aria-hidden="true">N</span>
+                  <p class="review-who">Nakul<small>Business Owner &mdash; Shalimar Bagh</small></p>
+                  <span class="review-quote" aria-hidden="true">&ldquo;</span>
+                </div>
+              </article>
+              <article class="review-card">
+                <p class="review-stars" role="img" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                <h3>The water sound is very soothing</h3>
+                <blockquote>We got a small indoor water wall near our TV unit. It does not splash on the floor, and the light looks good at night. My parents sit there every morning with their tea.</blockquote>
+                <div class="review-foot">
+                  <span class="review-avatar" aria-hidden="true">R</span>
+                  <p class="review-who">Riya<small>Homeowner &mdash; Dwarka</small></p>
+                  <span class="review-quote" aria-hidden="true">&ldquo;</span>
+                </div>
+              </article>
+              <article class="review-card">
+                <p class="review-stars" role="img" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                <h3>Our hotel pool looks like a resort now</h3>
+                <blockquote>The pool jets and cascade turned our plain hotel pool into the place guests take photos of. Installation was safe and tidy, and the evening lighting makes the whole pool area glow.</blockquote>
+                <div class="review-foot">
+                  <span class="review-avatar alt" aria-hidden="true">S</span>
+                  <p class="review-who">Samar<small>Hotel Owner &mdash; Noida</small></p>
+                  <span class="review-quote" aria-hidden="true">&ldquo;</span>
+                </div>
+              </article>
+              <article class="review-card">
+                <p class="review-stars" role="img" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                <h3>They maintain all our fountains</h3>
+                <blockquote>We have fountains at our office entrance and near the canteen. Their service visit comes on time, pump cleaning and light checking are done in one visit, and the bill is clear with no hidden charges.</blockquote>
+                <div class="review-foot">
+                  <span class="review-avatar" aria-hidden="true">A</span>
+                  <p class="review-who">Anshul<small>Business Owner &mdash; Indore</small></p>
+                  <span class="review-quote" aria-hidden="true">&ldquo;</span>
+                </div>
+              </article>
+              <article class="review-card">
+                <p class="review-stars" role="img" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                <h3>Small fountain, big change at home</h3>
+                <blockquote>We wanted a small fountain for the corner near our sofa. They suggested the right size on WhatsApp itself, and it was delivered in four days. The light is warm, the water sound is soft, and cleaning takes me ten minutes on Sunday.</blockquote>
+                <div class="review-foot">
+                  <span class="review-avatar alt" aria-hidden="true">A</span>
+                  <p class="review-who">Anvita<small>Homeowner &mdash; Faridabad</small></p>
+                  <span class="review-quote" aria-hidden="true">&ldquo;</span>
+                </div>
+              </article>
+              <article class="review-card">
+                <p class="review-stars" role="img" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                <h3>Our pool looks premium in photos</h3>
+                <blockquote>A cascade and deck jets were added to our hotel pool. The work was done in the off season and finished before the promised date. Guests now ask for poolside rooms when they book.</blockquote>
+                <div class="review-foot">
+                  <span class="review-avatar" aria-hidden="true">D</span>
+                  <p class="review-who">Dhruv<small>Hotel Owner &mdash; Surat</small></p>
+                  <span class="review-quote" aria-hidden="true">&ldquo;</span>
+                </div>
+              </article>
+              <article class="review-card">
+                <p class="review-stars" role="img" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+                <h3>Service visit came the next day</h3>
+                <blockquote>Our indoor fountain pump started making noise. I called in the morning, they came the next day, cleaned the filter and fixed the setting. The charge was told to me before they started. Simple and honest work.</blockquote>
+                <div class="review-foot">
+                  <span class="review-avatar alt" aria-hidden="true">D</span>
+                  <p class="review-who">Devika<small>Homeowner &mdash; Greater Noida</small></p>
+                  <span class="review-quote" aria-hidden="true">&ldquo;</span>
+                </div>
+              </article>
+            </div>
+          </div>
+          <div class="reviews-controls">
+            <button class="reviews-arrow reviews-prev" type="button" aria-label="Previous review">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="reviews-dots" aria-label="Choose review"></div>
+            <button class="reviews-arrow reviews-next" type="button" aria-label="Next review">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Common questions -->
+  <section class="ripple-zone" aria-label="Common questions">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow split-text">Common questions</p>
+        <h2 class="split-text">Before you <em>ask</em></h2>
+      </div>
+      <div class="faq-list reveal">
+        <div class="faq reveal-card">
+          <button type="button" aria-expanded="false">What does a fountain cost?<span class="sign" aria-hidden="true">+</span></button>
+          <div class="ans"><p>It depends on size, water effects, materials and site conditions. Once we see your site &mdash; or your photos and measurements &mdash; we give you an itemised quote, and you can adjust the design to your budget.</p></div>
+        </div>
+        <div class="faq reveal-card">
+          <button type="button" aria-expanded="false">How long does installation take?<span class="sign" aria-hidden="true">+</span></button>
+          <div class="ans"><p>A small home fountain is ready fast. A big built-in fountain takes more time, because the civil work and waterproofing need time to set properly before water is filled. We tell you the full time needed with the quotation itself, before work starts.</p></div>
+        </div>
+        <div class="faq reveal-card">
+          <button type="button" aria-expanded="false">Do you work outside Delhi?<span class="sign" aria-hidden="true">+</span></button>
+          <div class="ans"><p>Yes, we work all over India. Our workshop is in Shahdara, Delhi. For a big project we first come and see the site. For a small one, your photos and measurements on WhatsApp are enough to start.</p></div>
+        </div>
+        <div class="faq reveal-card">
+          <button type="button" aria-expanded="false">Can I get a design made only for my space?<span class="sign" aria-hidden="true">+</span></button>
+          <div class="ans"><p>That is exactly what our custom design service is for &mdash; an unusual shape, a rain curtain, a family emblem in water. Tell us what you are picturing and we will engineer it for your site.</p></div>
+        </div>
+        <div class="faq reveal-card">
+          <button type="button" aria-expanded="false">How much maintenance does a fountain need?<span class="sign" aria-hidden="true">+</span></button>
+          <div class="ans"><p>Not much. Clean it regularly, check the pump and nozzles, and keep the water level right. We teach you all this at handover. If you want, take our yearly maintenance contract and we will look after it.</p></div>
+        </div>
+        <div class="faq reveal-card">
+          <button type="button" aria-expanded="false">Can you repair a fountain built by someone else?<span class="sign" aria-hidden="true">+</span></button>
+          <div class="ans"><p>Yes, we do. Pump, nozzle, light, leak or waterproofing, we repair fountains made by anyone. Just call us on <a href="tel:+919711427227">97114 27227</a>.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing call to action -->
   <section class="closing" aria-label="Get in touch">
     <div class="wrap reveal">
-      <h2>Ready to <em>talk fountains?</em></h2>
-      <p>Tell us about your space &mdash; we will listen first, then suggest honestly.</p>
-      <p class="closing-loc">Based in Delhi. Building across India.</p>
+      <p class="eyebrow split-text">Free consultation</p>
+      <h2 class="split-text">Ready to <em>talk fountains?</em></h2>
+      <p class="split-text">Tell us about your place on call or WhatsApp. The quotation is free, and there is no compulsion to give us the work.</p>
+      <p class="closing-loc split-text">Based in Delhi. Building across India.</p>
       <div class="hero-actions">
-        <a class="btn btn-light" href="tel:+919711427227">Call Now</a>
+        <a class="btn btn-gold" href="contact">Get a Free Quote</a>
         <a class="btn btn-wa" href="https://wa.me/919711427227?text=Hello%2C%20I%20want%20to%20enquire%20about%20a%20water%20fountain%20for%20my%20place." target="_blank" rel="noopener">WhatsApp Us</a>
+        <a class="btn btn-outline-light" href="tel:+919711427227">Call 97114 27227</a>
       </div>
     </div>
   </section>
@@ -175,10 +666,20 @@
           <img src="assets/images/logo.jpg" alt="Global Water Fountains Enterprises logo" width="1170" height="700" loading="lazy">
           <span><b>Global Water Fountains</b><small>Enterprises</small></span>
         </div>
-        <p class="foot-brand-text">Fountain design, installation and repair — from a small fountain for your home to musical shows, delivered across India.</p>
+        <p class="foot-brand-text">Fountain design, installation and repair &mdash; from a small fountain for your home to musical shows, delivered across India.</p>
       </div>
       <div>
-        <h3>Services</h3>
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="./">Home</a></li>
+          <li><a href="services">Services</a></li>
+          <li><a href="projects">Projects</a></li>
+          <li><a href="about">About Us</a></li>
+          <li><a href="contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Our Services</h3>
         <ul>
           <li><a href="services/indoor">Indoor Fountains</a></li>
           <li><a href="services/outdoor">Outdoor Fountains</a></li>
@@ -186,16 +687,16 @@
           <li><a href="services/home-decorative">Home Decorative Fountains</a></li>
           <li><a href="services/swimming-pool">Swimming Pool Fountains</a></li>
           <li><a href="services/custom">Custom Fountain Design</a></li>
-          <li><a href="services/maintenance-repair">Maintenance & Repair</a></li>
+          <li><a href="services/maintenance-repair">Maintenance &amp; Repair</a></li>
         </ul>
       </div>
-      <div>
-        <h3>Business details</h3>
+      <div class="foot-contact">
+        <h3>Business Details</h3>
         <p>Global Water Fountains Enterprises</p>
         <p><a href="tel:+919711427227">Call: +91 97114 27227</a></p>
         <p><a href="https://wa.me/919711427227?text=Hello%2C%20I%20want%20to%20enquire%20about%20a%20water%20fountain%20for%20my%20place." target="_blank" rel="noopener">WhatsApp: +91 97114 27227</a></p>
         <p><a href="mailto:globalwaterfountains@gmail.com">Email: globalwaterfountains@gmail.com</a></p>
-        <p>H. No. 106, Street No. 5, Hardevpuri,<br>Shahdara, Delhi — 110093</p>
+        <p>H. No. 106, Street No. 5, Hardevpuri,<br>Shahdara, Delhi &mdash; 110093</p>
         <p><a href="https://www.google.com/maps/search/?api=1&amp;query=28.6908618,77.2974813" target="_blank" rel="noopener">View on Google Maps &rarr;</a></p>
       </div>
     </div>

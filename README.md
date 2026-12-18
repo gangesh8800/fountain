@@ -10,8 +10,8 @@ Workshop: H. No. 106, Street No. 5, Hardevpuri, Shahdara, Delhi — 110093.
 
 ```text
 fountain/
-├── index.html              # Home — hero, stats strip, 4 featured services,
-│                           #   3 real projects, Why Us, closing
+├── index.html              # Home — hero slider, marquee, intro, Why Us,
+│                           #   stats, 7 services, projects, process, FAQ
 ├── services.html           # All seven services as full cards
 ├── projects.html           # 8 real installations, 3 videos, 9 design
 │                           #   inspiration styles with a filter
@@ -32,8 +32,8 @@ fountain/
 │   ├── layout.css          # Grid, sections, page hero, responsive rules
 │   └── components.css      # Buttons, cards, nav, form, accordion, map
 ├── js/
-│   ├── main.js             # Nav toggle, header, video sound, scroll reveals
-│   ├── faq.js              # FAQ accordion (contact page only)
+│   ├── main.js             # Nav, header, hero slider, scroll effects, videos
+│   ├── faq.js              # FAQ accordion (home and contact pages)
 │   ├── filter.js           # Inspiration filter (projects page only)
 │   └── enquiry.js          # Enquiry form validation + WhatsApp link
 │                           #   (contact page only)
